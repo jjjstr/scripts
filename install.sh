@@ -73,7 +73,6 @@ update_system() {
 install_languages() {
     log "Installing development environments..."
 
-    # --- Rust (nightly via rustup) ---
     if ! command_exists rustc; then
         log "Installing Rust (nightly) via rustup..."
         curl https://sh.rustup.rs -sSf | sh -s -- -y --default-toolchain nightly
@@ -97,7 +96,8 @@ install_languages() {
         gcc \
         clang \
         make \
-        cmake
+        cmake \
+        zig
 }
 
 install_tools() {
@@ -179,7 +179,6 @@ EOF
 }
 
 main() {
-
     update_system
     install_yay_helper
 
